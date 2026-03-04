@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Dashboard</h2>
+
+    <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 15px;">
+        
+        <a href="/raise" style="text-align:center; padding:10px; background:#1976d2; color:white; border-radius:6px;">
+            Raise Complaint
+        </a>
+
+        <a href="/track" style="text-align:center; padding:10px; background:#43a047; color:white; border-radius:6px;">
+            Track Complaint
+        </a>
+
+        <a href="/logout" style="text-align:center; padding:10px; background:#c62828; color:white; border-radius:6px;">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

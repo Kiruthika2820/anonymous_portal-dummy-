@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Respond to Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container" style="width: 600px;">
+
+    <h2>Respond to Complaint</h2>
+    <p><strong>Tracking ID:</strong> {{ tracking_id }}</p>
+
+    <form method="POST">
+
+        <div style="margin-top:15px;">
+            <label>Response:</label><br><br>
+            <textarea name="response"
+                      rows="6"
+                      style="width:100%; padding:10px;"
+                      required></textarea>
+        </div>
+
+        <div style="margin-top:20px;">
+            <button type="submit"
+                    style="padding:10px 20px; background:#1976d2; color:white; border:none; border-radius:5px;">
+                Submit Response
+            </button>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               style="margin-left:15px; text-decoration:none;">
+               Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

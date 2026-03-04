@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Raise Complaint / Query / Suggestion</h2>
+
+    <form method="POST">
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Complaint</option>
+            <option>Query</option>
+            <option>Suggestion</option>
+        </select>
+
+        <label>Target Type:</label>
+        <select name="target_type" required>
+            <option value="">-- Select Target Type --</option>
+            <option value="department">Department</option>
+            <option value="management">Management</option>
+        </select>
+
+        <label>Select Person:</label>
+        <select name="target_id" required>
+            <option value="">-- Select Person --</option>
+
+            {% for d in departments %}
+                <option value="{{ d.id }}">
+                    {{ d.name }} - {{ d.hod_name }}
+                </option>
+            {% endfor %}
+
+            {% for m in management %}
+                <option value="{{ m.id }}">
+                    {{ m.role }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Title:</label>
+        <input type="text" name="title" required>
+
+        <label>Description:</label>
+        <textarea name="description" rows="4" required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+</body>
+</html>

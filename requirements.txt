@@ -1,0 +1,6 @@
+Flask
+flask-mail
+flask-bcrypt
+mysql-connector-python
+python-dotenv
+gunicorn

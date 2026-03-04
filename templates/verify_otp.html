@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>OTP Verification</h2>
+
+    <p style="text-align:center; margin-bottom:20px; font-size:14px; color:#555;">
+        Please enter the OTP sent to your registered email.
+    </p>
+
+    <form method="POST">
+        <label>Enter OTP:</label>
+        <input type="text" name="otp" placeholder="Enter 6-digit OTP" required>
+
+        <button type="submit">Verify OTP</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red; text-align:center; margin-top:15px;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

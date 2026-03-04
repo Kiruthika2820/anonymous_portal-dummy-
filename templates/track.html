@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Complaint</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Track Complaint</h2>
+
+    <form method="POST">
+        Enter Tracking ID:
+        <input type="text" name="tracking_id" required>
+        <button type="submit">Track</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red; text-align:center; margin-top:10px;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    {% if grievance %}
+        <hr style="margin:20px 0;">
+        <p><strong>Status:</strong>
+            <span class="status-{{ grievance.status|lower }}">
+                {{ grievance.status }}
+            </span>
+        </p>
+
+        <p><strong>Response:</strong>
+            {{ grievance.response if grievance.response else "No response yet" }}
+        </p>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container" style="width: 900px;">
+    <h2>Admin Dashboard</h2>
+
+    <div style="text-align:right; margin-bottom:15px;">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    {% if complaints %}
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <tr>
+            <th>Tracking ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.tracking_id }}</td>
+            <td>{{ c.title }}</td>
+            <td>
+                {% if c.status %}
+                    <span class="status-{{ c.status|lower }}">
+                        {{ c.status }}
+                    </span>
+                {% else %}
+                    <span class="status-pending">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('respond', tracking_id=c.tracking_id) }}">
+                    Respond
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    {% else %}
+        <p>No complaints found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
